@@ -8,6 +8,8 @@
 
 近轴解与解析结果一致：镜间距 8.684220845 mm、EFL 4.18908 mm。规则实验在 F/20、5° 目标下给出可复算的终点、几何检查与 MTF 记录；平台支持 8 并行批处理、失败回载与断点续跑。
 
+<img src="ml_rule_regression_100_v1/01_predictions_final_f_number.png" width="720" alt="F/# 终点预测与实测对比">
+
 ---
 
 ## 一、项目背景
@@ -46,6 +48,16 @@
 3. **预测能降低平均 gap，但不提高达标率。** 冻结策略相对固定 Rule 3 的平均 gap 差：先导 100 套 −0.0417（区间 [−0.0802, −0.0116]），后续 237 套 −0.0041（区间 [−0.0601, 0.0620]），合并 337 套 −0.0153（区间约 [−0.0571, 0.0324]）；达标率在三次验证中保持一致。
 4. **Rule 2 的 F/#=500 由优化流程截断产生。** 阶段切换后 9/10 有所降低，其中 8/10 明显改善（降至 37.12–107.34）；Case 132 从 500 降至 494.61，Case 115 稳定在 500。
 5. **阶段切换的平均 gap 与耗时高于固定 Rule 3**（gap 高 3.00，耗时 513 s 对 323 s），因此不纳入正式规则。
+
+### 结果图
+
+| Rule 终点分布（首轮 100 套） | 失败样本的规格缺口 |
+| --- | --- |
+| <img src="rule_discriminability_100_v1/01_distributions.png" width="420"> | <img src="rule_discriminability_100_v1/02_failed_target_gaps.png" width="420"> |
+
+| 规则配对比较 | 成本与预算 |
+| --- | --- |
+| <img src="rule_discriminability_100_v1/03_paired_comparisons.png" width="420"> | <img src="rule_discriminability_100_v1/04_cost_vs_budget.png" width="420"> |
 
 ---
 
